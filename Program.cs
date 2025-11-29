@@ -1,12 +1,25 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using System;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 同時啟用 Razor Pages 與 MVC Views（保留兩者）
+// 同時啟用 Razor Pages 與 MVC Views
 builder.Services.AddRazorPages();
 builder.Services.AddControllersWithViews();
+
+// 註冊 Cookie Authentication（修正錯誤的重點）
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+        options.Cookie.Name = "cookshare.auth";
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+        // 其他設定可視需要加入：options.AccessDeniedPath = "/Account/AccessDenied";
+    });
 
 var app = builder.Build();
 
@@ -19,14 +32,15 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+// 啟用 Authentication 中間件（一定要在 UseAuthorization 之前）
+app.UseAuthentication();
 app.UseAuthorization();
 
-// MVC route：讓 / 或 /Home/Index 會導到 Views/Home/Index.cshtml
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// 同時保留 Razor Pages 的映射（若你也有 Pages）
 app.MapRazorPages();
 
 app.Run();
