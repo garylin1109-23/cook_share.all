@@ -1,0 +1,324 @@
+/* 全域與現有樣式（保留原本樣式並加入 header 新樣式覆寫） */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+:root {
+    --container-max: 1100px;
+    --accent: #ff6b35;
+    --muted: #6b7280;
+    --card-bg: #ffffff;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(16,24,40,0.08);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html, body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: #f7f7fb;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ----------------------------
+   Header - 新樣式 (取代舊 .site-header 設定)
+   ---------------------------- */
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #f0f2f4;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    position: relative; /* 讓 center 以絕對定位置中 */
+}
+
+/* Left brand */
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255,107,53,0.12);
+    flex-shrink: 0;
+}
+
+    .brand-icon svg {
+        display: block;
+    }
+
+.brand-text {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Center title - 絕對置中避免影響左右元素互動 */
+.header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none; /* 讓點擊事件穿透到左右按鈕 */
+}
+
+.center-title {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.center-subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* Right auth actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    z-index: 2; /* 確保在 center 之上 */
+}
+
+.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    background: transparent;
+    border: 1px solid #e9eef2;
+    color: #111827;
+    cursor: pointer;
+}
+
+    .auth-btn .auth-icon {
+        font-size: 0.95rem;
+    }
+
+/* 小螢幕處理：收起中間文字、brand 與按鈕呈一行 */
+@media (max-width: 640px) {
+    .header-center {
+        display: none;
+    }
+
+    .brand-text {
+        font-size: 0.95rem;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+    }
+}
+
+/* 以下保留並延用原先 site 的其他樣式（卡片、grid 等） */
+.btn {
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #e6e9ef
+}
+
+/* Hero */
+.hero {
+    padding: 2rem 0
+}
+
+    .hero h1 {
+        margin: .25rem 0;
+        font-size: 1.75rem
+    }
+
+.lead {
+    color: var(--muted)
+}
+
+/* Grid */
+.grid-section {
+    padding: 1rem 0 3rem
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media(min-width:640px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(min-width:992px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Card */
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .12s ease, box-shadow .12s;
+}
+
+    .recipe-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(16,24,40,0.12);
+    }
+
+.image-wrap {
+    width: 100%;
+    aspect-ratio: 16/11;
+    overflow: hidden;
+    background: #eee
+}
+
+    .image-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.card-body {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.recipe-title {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.2
+}
+
+.recipe-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    min-height: 2.2rem;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    font-size: .9rem;
+    color: var(--muted)
+}
+
+.rating .star {
+    color: #d1d5db;
+    margin-right: 2px
+}
+
+    .rating .star.filled {
+        color: #fbbf24
+    }
+/* gold */
+.rating-number {
+    margin-left: 6px;
+    font-size: .85rem;
+    color: #374151
+}
+
+.tag-row {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap
+}
+
+.tag {
+    background: #fff;
+    border: 1px solid #eef2f6;
+    padding: .25rem .5rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--muted)
+}
+
+.card-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: .6rem
+}
+
+    .card-actions .btn {
+        padding: .45rem .6rem;
+        font-size: .9rem;
+        border-radius: 8px
+    }

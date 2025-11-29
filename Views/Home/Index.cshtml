@@ -1,0 +1,87 @@
+﻿@model List<Recipe>
+@{
+    ViewData["Title"] = "發現美味食譜";
+}
+
+<section class="hero">
+    <h1>@ViewData["Title"]</h1>
+    <p class="lead">依照評分、時間、標籤快速篩選你想做的料理。</p>
+</section>
+
+@* ===== 篩選列（搜尋、類別、難度） ===== *@
+@{
+    // 使用 Context.Request 取得 QueryString（避免 CS0103）
+    var currentSearch = (Context.Request.Query["search"].ToString() ?? "").Trim();
+    var currentCategory = (Context.Request.Query["category"].ToString() ?? "").Trim();
+    var currentDifficulty = (Context.Request.Query["difficulty"].ToString() ?? "").Trim();
+
+    // 預設選項清單（如需由後端或 DB 提供，可改為從 Controller 傳入）
+    var categories = new[] { "麵食", "湯品", "甜點" };
+    var difficulties = new[] { "簡單", "中等", "困難" };
+
+    // 產生 options HTML（避免在 <option> 屬性區寫 C#）
+    var sbCat = new System.Text.StringBuilder();
+    sbCat.Append("<option value=\"\">所有類別</option>");
+    foreach (var cat in categories)
+    {
+        if (string.Equals(currentCategory, cat, StringComparison.OrdinalIgnoreCase))
+        {
+            sbCat.Append($"<option value=\"{cat}\" selected>{cat}</option>");
+        }
+        else
+        {
+            sbCat.Append($"<option value=\"{cat}\">{cat}</option>");
+        }
+    }
+
+    var sbDiff = new System.Text.StringBuilder();
+    sbDiff.Append("<option value=\"\">所有難度</option>");
+    foreach (var d in difficulties)
+    {
+        if (string.Equals(currentDifficulty, d, StringComparison.OrdinalIgnoreCase))
+        {
+            sbDiff.Append($"<option value=\"{d}\" selected>{d}</option>");
+        }
+        else
+        {
+            sbDiff.Append($"<option value=\"{d}\">{d}</option>");
+        }
+    }
+}
+
+<section class="filter-section mb-4">
+    <form method="get" class="filter-bar p-3 rounded bg-light">
+        <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6">
+                <label for="search" class="visually-hidden">搜尋食譜</label>
+                <div class="input-group">
+                    <span class="input-group-text" aria-hidden="true">🔍</span>
+                    <input id="search" name="search" type="search" class="form-control" placeholder="搜尋食譜..." aria-label="搜尋食譜" value="@currentSearch" />
+                </div>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label for="category" class="visually-hidden">類別</label>
+                <select id="category" name="category" class="form-select" aria-label="所有類別" onchange="this.form.submit()">
+                    @Html.Raw(sbCat.ToString())
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label for="difficulty" class="visually-hidden">難度</label>
+                <select id="difficulty" name="difficulty" class="form-select" aria-label="所有難度" onchange="this.form.submit()">
+                    @Html.Raw(sbDiff.ToString())
+                </select>
+            </div>
+        </div>
+    </form>
+</section>
+
+<section class="grid-section">
+    <div class="grid">
+        @foreach (var recipe in Model)
+        {
+            @await Html.PartialAsync("_RecipeCard", recipe)
+        }
+    </div>
+</section>

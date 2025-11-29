@@ -1,0 +1,44 @@
+﻿@model Recipe
+
+<article class="recipe-card" aria-labelledby="title-@Model.Id">
+    <div class="image-wrap">
+        <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" />
+    </div>
+    <div class="card-body">
+        <h3 id="title-@Model.Id" class="recipe-title">@Model.Title</h3>
+        <p class="recipe-desc">@Model.Description</p>
+
+        <div class="meta-row">
+            <div class="rating" aria-label="評分 @Model.Rating">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= Math.Round(Model.Rating))
+                    {
+                        <span class="star filled">★</span>
+                    }
+                    else
+                    {
+                        <span class="star">☆</span>
+                    }
+                }
+                <span class="rating-number">(@Model.Rating.ToString("0.0"))</span>
+            </div>
+            <div class="time">
+                <span class="time-icon">⏱</span>
+                <span>@(Model.PrepMinutes + Model.CookMinutes) 分鐘</span>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            @foreach (var tag in Model.Tags)
+            {
+                <span class="tag">@tag</span>
+            }
+        </div>
+
+        <div class="card-actions">
+            <a class="btn btn-primary" href="#">查看</a>
+            <button class="btn btn-outline" aria-pressed="false">收藏</button>
+        </div>
+    </div>
+</article>
