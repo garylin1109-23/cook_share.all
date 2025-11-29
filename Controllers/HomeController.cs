@@ -33,7 +33,7 @@ namespace cook_share.Controllers
                     Category = "ÄÑ­¹",
                     Difficulty = "Â²³æ",
                     Ingredients = new List<string> { "¸q¤j§QÄÑ 200g", "µf­X 2 Áû", "µ±¦× 150g", "¬v½µ 1/2 Áû", "¾ñÆVªo 1 ¤j°Í", "ÆQ»P­J´Ô ¾A¶q" },
-                    VideoUrl = "https://www.youtube.com/watch?v=example1"
+                    VideoUrl = "https://www.youtube.com/watch?v=N22fs6vV78E"
                 },
                 new Recipe {
                     Id = 2,
@@ -47,7 +47,7 @@ namespace cook_share.Controllers
                     Category = "ÄÑ­¹",
                     Difficulty = "¤¤µ¥",
                     Ingredients = new List<string> { "§NÄÑ 200g", "Âû¯Ý¦× 150g", "¤p¶À¥Ê 1 ®Ú", "Âæªo 1 ¤j°Í", "¥Õ¾L 1 ¤j°Í", "¿} 1 ¤p°Í" },
-                    VideoUrl = "https://www.youtube.com/watch?v=example2"
+                    VideoUrl = "https://www.youtube.com/watch?v=tvxfBM1RCHA"
                 },
                 new Recipe {
                     Id = 3,
@@ -61,7 +61,7 @@ namespace cook_share.Controllers
                     Category = "´ö«~",
                     Difficulty = "Â²³æ",
                     Ingredients = new List<string> { "«n¥Ê 400g", "¬v½µ 1/2 Áû", "¥¤ªo 1 ¤j°Í", "°ª´ö 500ml", "ÆQ»P­J´Ô ¾A¶q" },
-                    VideoUrl = "https://www.youtube.com/watch?v=example3"
+                    VideoUrl = "https://www.youtube.com/watch?v=hm8eeERIPwA"
                 },
                 new Recipe {
                     Id = 4,
@@ -121,5 +121,6 @@ namespace cook_share.Controllers
         }
     }
 }
+
 
 
