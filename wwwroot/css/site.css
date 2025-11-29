@@ -37,7 +37,7 @@
     .site-header .brand-link,
     .site-header .nav-actions a,
     .site-header .nav-user {
-        color: var(--primary-700);
+        color: #fffff0;
     }
 
     /* brand svg 顏色 */
@@ -150,7 +150,7 @@ a {
 /* 搜尋列 / 選單區塊的容器樣式 */
 /* 使用半透明淺面板提高內部元素可讀性，同時保留暖色背景感 */
 .filter-section .filter-bar {
-    background: var(--light-panel);
+    background: #f5fffa;
     padding: 1.1rem 1rem;
     border-radius: 10px;
     color: var(--text);
@@ -158,7 +158,7 @@ a {
 
 /* 若 bootstrap 覆寫導覽列背景，必要時可提高權重 */
 .header-inner, .site-header {
-    background: var(--primary-100);
+    background: var(--text);
 }
 
 /* 調整 footer 以免突兀 */
