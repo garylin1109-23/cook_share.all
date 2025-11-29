@@ -67,7 +67,7 @@ namespace cook_share.Controllers
                     Id = 4,
                     Title = "濃郁巧克力蛋糕",
                     Description = "香濃細膩的巧克力蛋糕，入口即化，是甜點愛好者的最愛。",
-                    ImageUrl = "decadent-whole-chocolate-cake-rich-frosting-2630389095",
+                    ImageUrl = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop",
                     Rating = 4.7m,
                     PrepMinutes = 15,
                     CookMinutes = 30,
@@ -121,4 +121,5 @@ namespace cook_share.Controllers
         }
     }
 }
+
 

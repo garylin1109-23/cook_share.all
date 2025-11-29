@@ -1,76 +1,270 @@
-/* 新增：影片按鈕與 details 外觀微調 */
+/* 暖色系主題變數 */
+:root {
+    /* 主色系 */
+    --primary: #ff6b35; /* 主色 - 珊瑚橙 */
+    --primary-700: #e0552b; /* 主色 darker */
+    --primary-100: #fff2ec; /* 主色 淺底 */
+    /* 次色 / 強調 */
+    --accent: #ffb86b; /* 淡琥珀 / 點綴 */
+    --accent-700: #e6a657;
+    /* 中性色 */
+    --bg-page: #fbf7f5; /* 主體背景（整頁暖灰/乳白） */
+    --surface: #ffffff; /* 容器 / 卡片 背景 */
+    --muted: #f4ebe9; /* 輕微對比背景 */
+    --text: #2b2b2b; /* 主要文字 */
+    --muted-text: #6b6b6b; /* 次要文字 */
+    /* 卡片陰影（帶暖色調） */
+    --card-shadow: 0 8px 24px rgba(230, 85, 43, 0.06);
+    /* 按鈕 */
+    --btn-primary-bg: linear-gradient(180deg, var(--primary), var(--primary-700));
+    --btn-primary-text: #ffffff;
+    --btn-accent-bg: linear-gradient(180deg, var(--accent), var(--accent-700));
+    /* 可重用對比變數 */
+    --contrast-overlay-dark: rgba(0,0,0,0.32);
+    --contrast-overlay-strong: rgba(0,0,0,0.5);
+    --light-panel: rgba(255,255,255,0.92);
+}
+
+/* 導覽列 */
+.site-header {
+    background: var(--primary-100);
+    color: var(--primary-700);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    position: relative;
+}
+
+    /* 導覽列文字/按鈕（使用較深主色以提升對比） */
+    .site-header .brand-link,
+    .site-header .nav-actions a,
+    .site-header .nav-user {
+        color: var(--primary-700);
+    }
+
+    /* brand svg 顏色 */
+    .site-header .brand-icon svg path {
+        fill: var(--primary-700);
+    }
+
+/* 整體頁面主背景 */
+body {
+    background: var(--bg-page);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* main 內距 */
+main.main-content {
+    background: transparent;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* 卡片（微暖陰影）*/
 .recipe-card {
     border-radius: 12px;
     overflow: hidden;
-    background: #fff;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
     margin-bottom: 1.5rem;
+    color: var(--text); /* 明確指定卡片內文文字顏色 */
 }
 
+    /* 卡片圖片區淺底 */
     .recipe-card .image-wrap {
-        background: #f5f5f5;
+        background: var(--muted);
         min-height: 190px;
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative; /* 讓 overlay 能定位 */
     }
 
-    .recipe-card .card-image {
-        width: 100%;
-        height: 190px;
-        object-fit: cover;
-        display: block;
-    }
+        /* 圖片上的文字覆蓋層（若有文字疊在圖片上，使用此 overlay） */
+        .recipe-card .image-wrap .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 0.75rem;
+            background: linear-gradient(180deg, transparent 40%, var(--contrast-overlay-dark));
+            pointer-events: none;
+        }
 
-/* details/summary 版按鈕 */
-.recipe-details summary {
-    list-style: none;
-    cursor: pointer;
-    display: inline-block;
-    margin-top: 12px;
-    margin-bottom: 8px;
-    padding: 6px 12px;
-    border-radius: 6px;
+            .recipe-card .image-wrap .overlay .overlay-text {
+                color: #ffffff;
+                text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+                font-weight: 600;
+                pointer-events: auto; /* 如果 overlay 中包含互動元素，可視需要調整 */
+            }
+
+/* 按鈕（主色）*/
+.btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
     border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(255,107,53,0.12);
+    transition: transform .08s ease, box-shadow .08s ease;
 }
 
-    .recipe-details summary::-webkit-details-marker {
-        display: none;
+    .btn-primary:hover,
+    .btn-primary:focus {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(224,84,38,0.14);
+        background: linear-gradient(180deg, var(--primary-700), #c8451f);
     }
 
-/* 淺藍色影片按鈕（用於 summary 與影片連結） */
+/* 次要淺框按鈕 */
+.btn-outline {
+    background: transparent;
+    color: var(--primary-700);
+    border: 1px solid rgba(224,84,38,0.08);
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* 淺藍/淺色影片按鈕（如先前定義）保持可用，但做協調色 */
 .btn-video,
 .btn-video-link {
-    background: linear-gradient(180deg, #dff6ff, #cfeefc);
-    color: #064a6e;
-    border: 1px solid rgba(6,74,110,0.12);
-    box-shadow: 0 2px 6px rgba(6,74,110,0.06);
+    background: linear-gradient(180deg, #fff6f1, #fff0ea);
+    color: var(--primary-700);
+    border: 1px solid rgba(224,84,38,0.06);
+    box-shadow: 0 2px 6px rgba(224,84,38,0.05);
     padding: 6px 12px;
     border-radius: 8px;
-    text-decoration: none;
     font-weight: 600;
 }
 
-    /* 影片按鈕 hover */
-    .btn-video:hover,
-    .btn-video-link:hover {
-        transform: translateY(-1px);
+/* 連結 hover */
+a {
+    color: var(--primary);
+}
+
+    a:hover {
+        color: var(--primary-700);
         text-decoration: none;
     }
 
-/* details 內容 */
-.recipe-details .details-body {
-    padding: 12px 8px 0 0;
-    margin-top: 8px;
+/* 搜尋列 / 選單區塊的容器樣式 */
+/* 使用半透明淺面板提高內部元素可讀性，同時保留暖色背景感 */
+.filter-section .filter-bar {
+    background: var(--light-panel);
+    padding: 1.1rem 1rem;
+    border-radius: 10px;
+    color: var(--text);
 }
 
-/* 小清單樣式 */
-.ingredient-list {
-    padding-left: 1rem;
-    margin: 0.25rem 0;
+/* 若 bootstrap 覆寫導覽列背景，必要時可提高權重 */
+.header-inner, .site-header {
+    background: var(--primary-100);
 }
 
-/* 保持原有 metadata 版面 */
-.card-body {
-    padding: 16px;
+/* 調整 footer 以免突兀 */
+.site-footer {
+    background: transparent;
+    color: var(--muted-text);
 }
+
+/* 小提示：若想快速切換主題，只要改上面 :root 的變數即可 */
+
+/* -----------------------------
+   Accessibility & visibility fixes（針對性，不使用全域覆寫）
+   - 保留暖色背景但確保文字對比良好
+   - 避免大量使用 !important，僅於必要時使用
+   ----------------------------- */
+
+/* 當容器為淺色面板（surface / muted / primary-100）時，明確用深色文字 */
+.surface-text,
+.panel,
+.recipe-card,
+.header-inner,
+.filter-section .filter-bar,
+main.main-content,
+.site-footer {
+    color: var(--text);
+}
+
+    /* 卡片內文（更細緻的 target） */
+    .recipe-card .card-body,
+    .recipe-card .recipe-title,
+    .recipe-card .recipe-desc,
+    .recipe-card .meta-row,
+    .recipe-card .tag-row,
+    .recipe-card .card-actions,
+    .recipe-card .ingredient-list,
+    .recipe-card .details-body {
+        color: var(--text);
+        background: transparent;
+    }
+
+/* 標題與段落的可讀性微調 */
+.recipe-title {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.recipe-desc, .details-body p {
+    color: var(--muted-text);
+}
+
+/* 標籤與 meta 元件：保留輕柔底色並使用深字體確保可讀性 */
+.tag {
+    color: var(--muted-text);
+    background: rgba(0,0,0,0.03);
+    padding: .18rem .5rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* utility：在不改變整體配色的情況下，提供一個輕面板用於放置文字（例如標題、輸入內文字） */
+.contrast-bg {
+    background: var(--light-panel);
+    color: var(--text);
+    padding: .25rem .5rem;
+    border-radius: 6px;
+}
+
+/* 圖片區塊文字若需要更強對比，可使用白字疊於半透明黑色 overlay */
+.text-on-image {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* 確保圖片 overlay 或偽元素不會無意間遮擋互動文字 */
+.recipe-card .image-wrap .overlay,
+.recipe-card .image-wrap::after {
+    pointer-events: none;
+}
+
+/* 小螢幕或非常深色背景的例外：保持白字 */
+.bg-dark, .text-on-dark {
+    color: #fff;
+}
+
+/* 表單元素與選單：確保輸入文字可讀 */
+input[type="search"], input[type="text"], textarea, select, .form-control, .form-select {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* 連結明確標示（避免被背景同化） */
+a {
+    color: var(--primary);
+}
+
+    a:focus, a:hover {
+        color: var(--primary-700);
+        outline: 2px solid rgba(224,84,38,0.12);
+        outline-offset: 2px;
+    }
+
+/* 若某些第三方樣式覆蓋，建議只在特定情況使用更高權重（保守示例，盡量少用） */
+/* 例如：強制卡片內文字可見（僅作 fallback） */
+.recipe-card .card-body {
+    color: var(--text);
+}
+
+/* End of accessibility rules */
