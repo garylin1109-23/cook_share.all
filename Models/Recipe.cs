@@ -13,8 +13,12 @@ namespace cook_share.Models
         public int CookMinutes { get; set; }
         public List<string> Tags { get; set; } = new();
 
-        // 新增欄位：類別與難度（供篩選用）
+        // 篩選欄位
         public string Category { get; set; } = "";
         public string Difficulty { get; set; } = ""; // "簡單","中等","困難"
+
+        // 新增：食材清單與影片連結
+        public List<string> Ingredients { get; set; } = new();
+        public string? VideoUrl { get; set; }
     }
 }

@@ -1,9 +1,12 @@
-﻿@model Recipe
+﻿@model cook_share.Models.Recipe
 
 <article class="recipe-card" aria-labelledby="title-@Model.Id">
+    <!-- 圖片（上方） -->
     <div class="image-wrap">
-        <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" />
+        <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" class="card-image" />
     </div>
+
+    <!-- 內文區（標題、描述、meta）-->
     <div class="card-body">
         <h3 id="title-@Model.Id" class="recipe-title">@Model.Title</h3>
         <p class="recipe-desc">@Model.Description</p>
@@ -36,7 +39,35 @@
             }
         </div>
 
-        <div class="card-actions">
+        @* 可展開明細（用 <details> 避免依賴 JS） *@
+        <details class="recipe-details">
+            <summary class="btn btn-video">顯示詳情</summary>
+            <div class="details-body">
+                <h5>所需食材</h5>
+                @if (Model.Ingredients != null && Model.Ingredients.Any())
+                {
+                    <ul class="ingredient-list">
+                        @foreach (var ing in Model.Ingredients)
+                        {
+                            <li>@ing</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">尚未提供食材清單</p>
+                }
+
+                <p class="mt-2"><strong>花費時長：</strong> @(Model.PrepMinutes + Model.CookMinutes) 分鐘</p>
+
+                @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+                {
+                    <a class="btn btn-video-link" href="@Model.VideoUrl" target="_blank" rel="noopener noreferrer">料理影片</a>
+                }
+            </div>
+        </details>
+
+        <div class="card-actions mt-3">
             <a class="btn btn-primary" href="#">查看</a>
             <button class="btn btn-outline" aria-pressed="false">收藏</button>
         </div>
