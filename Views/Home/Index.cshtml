@@ -10,16 +10,13 @@
 
 @* ===== 篩選列（搜尋、類別、難度） ===== *@
 @{
-    // 使用 Context.Request 取得 QueryString（避免 CS0103）
     var currentSearch = (Context.Request.Query["search"].ToString() ?? "").Trim();
     var currentCategory = (Context.Request.Query["category"].ToString() ?? "").Trim();
     var currentDifficulty = (Context.Request.Query["difficulty"].ToString() ?? "").Trim();
 
-    // 預設選項清單（如需由後端或 DB 提供，可改為從 Controller 傳入）
-    var categories = new[] { "麵食", "湯品", "甜點" };
+    var categories = new[] { "中式", "西式", "湯品" };
     var difficulties = new[] { "簡單", "中等", "困難" };
 
-    // 產生 options HTML（避免在 <option> 屬性區寫 C#）
     var sbCat = new System.Text.StringBuilder();
     sbCat.Append("<option value=\"\">所有類別</option>");
     foreach (var cat in categories)
@@ -77,11 +74,14 @@
     </form>
 </section>
 
+@* ===== 三欄網格佈局 ===== *@
 <section class="grid-section">
-    <div class="grid">
+    <div class="row g-4">
         @foreach (var recipe in Model)
         {
-            @await Html.PartialAsync("_RecipeCard", recipe)
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_RecipeCard", recipe)
+            </div>
         }
     </div>
 </section>
