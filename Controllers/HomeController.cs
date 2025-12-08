@@ -23,59 +23,81 @@ namespace cook_share.Controllers
             {
                 new Recipe {
                     Id = 1,
-                    Title = "經典番茄義大利麵",
-                    Description = "美味的番茄肉醬義大利麵，濃郁的醬汁搭配彈牙麵條，是經典的家常料理。",
-                    ImageUrl = "https://images.unsplash.com/photo-1604908177522-0f64f4f3a3d8?q=80&w=800&auto=format&fit=crop",
-                    Rating = 4.6m,
-                    PrepMinutes = 10,
-                    CookMinutes = 25,
-                    Tags = new List<string> { "義大利麵", "家常" },
-                    Category = "麵食",
+                    Title = "蒜泥白肉",
+                    Description = "川味經典涼菜，蒜香濃郁，肉片軟嫩。",
+                    ImageUrl = "https://images.unsplash.com/photo-1582169296194-e4d644c48063?q=80&w=800&auto=format&fit=crop",
+                    Rating = 4.5m,
+                    PrepMinutes = 30,
+                    Tags = new List<string> { "川菜", "冷盤" },
+                    Category = "中式",
                     Difficulty = "簡單",
-                    Ingredients = new List<string> { "義大利麵 200g", "番茄 2 顆", "絞肉 150g", "洋蔥 1/2 顆", "橄欖油 1 大匙", "鹽與胡椒 適量" },
-                    VideoUrl = "https://www.youtube.com/watch?v=N22fs6vV78E"
+                    Ingredients = new List<string> { "豬五花肉 200g", "蔥 20g", "薑 20g", "蒜頭 1/2 顆", "醬油膏 1 大匙", "糖與麻油 適量","自己喜好的蔬菜 50g","水 1/2杯" },
+                    VideoUrl = "https://youtu.be/jsooFrNozJ0?si=DIJJCsssmyeC3A0z"
                 },
                 new Recipe {
                     Id = 2,
-                    Title = "清爽雞絲冷麵",
-                    Description = "冰涼口感搭配細緻雞絲，適合夏日的輕食選擇。",
-                    ImageUrl = "https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=800&auto=format&fit=crop",
+                    Title = "威靈頓牛排",
+                    Description = "英式經典料理，嫩煎菲力牛排包裹蘑菇泥與酥皮，華麗又美味。",
+                    ImageUrl = "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?q=80&w=800&auto=format&fit=crop",
                     Rating = 4.8m,
-                    PrepMinutes = 15,
-                    CookMinutes = 20,
-                    Tags = new List<string> { "麵食", "冷盤" },
-                    Category = "麵食",
-                    Difficulty = "中等",
-                    Ingredients = new List<string> { "冷麵 200g", "雞胸肉 150g", "小黃瓜 1 根", "醬油 1 大匙", "白醋 1 大匙", "糖 1 小匙" },
-                    VideoUrl = "https://www.youtube.com/watch?v=tvxfBM1RCHA"
+                    PrepMinutes = 90,
+                    Tags = new List<string> { "牛排", "高級料理" },
+                    Category = "西式",
+                    Difficulty = "困難",
+                    Ingredients = new List<string> { "菲力牛排 500g", "蘑菇 350g", "酥皮 4-5片", "帕瑪森火腿 4片", "黑胡椒 適量", "蛋黃 1個","紅酒 100ml","橄欖油 少許","保鮮膜 1捲","醬料刷 1副","鋁箔紙 1張" },
+                    VideoUrl = "https://youtu.be/GoatVxoLeNs?si=MA_OGmUhk1r9nKJa"
                 },
                 new Recipe {
                     Id = 3,
-                    Title = "香濃南瓜湯",
-                    Description = "柔滑的南瓜湯，低卡又營養，適合當餐前湯或輕食。",
-                    ImageUrl = "https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop",
+                    Title = "剝皮辣椒雞湯",
+                    Description = "台式經典湯品，剝皮辣椒的酸辣與雞肉的鮮甜完美結合，暖胃又開胃。",
+                    ImageUrl = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop",
                     Rating = 4.4m,
-                    PrepMinutes = 20,
-                    CookMinutes = 12,
-                    Tags = new List<string> { "湯品", "暖胃" },
+                    PrepMinutes = 40,
+                    Tags = new List<string> { "湯品", "台菜" },
                     Category = "湯品",
-                    Difficulty = "簡單",
-                    Ingredients = new List<string> { "南瓜 400g", "洋蔥 1/2 顆", "奶油 1 大匙", "高湯 500ml", "鹽與胡椒 適量" },
-                    VideoUrl = "https://www.youtube.com/watch?v=hm8eeERIPwA"
+                    Difficulty = "中等",
+                    Ingredients = new List<string> { "去骨雞腿肉 2塊", "剝皮辣椒 適量(可罐頭)", "薑片 少許", "蒜頭 1/2顆", "鹽與胡椒 適量","蛤蜊 乾香菇 高麗菜 枸杞 (依自己喜好所安排)" },
+                    VideoUrl = "https://youtu.be/nFeUMAqqMbY?si=n6jZSaJSf8dYbt1V"
                 },
                 new Recipe {
                     Id = 4,
-                    Title = "濃郁巧克力蛋糕",
-                    Description = "香濃細膩的巧克力蛋糕，入口即化，是甜點愛好者的最愛。",
-                    ImageUrl = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop",
+                    Title = "番茄炒蛋",
+                    Description = "家常經典菜色，酸甜的番茄配上滑嫩的炒蛋，簡單卻美味。",
+                    ImageUrl = "https://images.unsplash.com/photo-1612927601601-6638404737ce?q=80&w=800&auto=format&fit=crop",
+                    Rating = 3.8m,
+                    PrepMinutes = 10,
+                    Tags = new List<string> { "家常菜", "快炒" },
+                    Category = "中式",
+                    Difficulty = "簡單",
+                    Ingredients = new List<string> { "番茄 3顆", "雞蛋 4顆", "蔥花 適量", "糖 1小匙", "鹽 適量", "油 2大匙" },
+                    VideoUrl = "https://youtu.be/BndOnV_Fnqs?si=wXo04qXm8rtmPZIl"
+                },
+                new Recipe {
+                    Id = 5,
+                    Title = "西班牙海鮮燉飯",
+                    Description = "西班牙國民料理，金黃的番紅花米飯搭配新鮮海鮮，色香味俱全。",
+                    ImageUrl = "https://images.unsplash.com/photo-1534080564583-6be75777b70a?q=80&w=800&auto=format&fit=crop",
                     Rating = 4.7m,
-                    PrepMinutes = 15,
-                    CookMinutes = 30,
-                    Tags = new List<string> { "甜點", "蛋糕" },
-                    Category = "甜點",
+                    PrepMinutes = 45,
+                    Tags = new List<string> { "海鮮", "異國" },
+                    Category = "西式",
                     Difficulty = "困難",
-                    Ingredients = new List<string> { "低筋麵粉 200g", "可可粉 50g", "雞蛋 3 顆", "砂糖 150g", "奶油 100g" },
-                    VideoUrl = "https://www.youtube.com/watch?v=Vc_g-3tjUto"
+                    Ingredients = new List<string> { "西班牙米 300g", "蝦子 200g", "淡菜 150g", "透抽 100g", "番紅花 少許", "高湯 600ml", "番茄 2顆", "大蒜 3瓣", "橄欖油 3大匙" },
+                    VideoUrl = "https://youtu.be/SgxS5QFGgAg?si=Zgoii2EM_FMeLLPn"
+                },
+                new Recipe {
+                    Id = 6,
+                    Title = "紫菜蛋花湯",
+                    Description = "清爽的家常湯品，紫菜的海味搭配滑嫩的蛋花，簡單又營養。",
+                    ImageUrl = "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?q=80&w=800&auto=format&fit=crop",
+                    Rating = 3.5m,
+                    PrepMinutes = 10,
+                    Tags = new List<string> { "湯品", "快煮" },
+                    Category = "湯品",
+                    Difficulty = "中等",
+                    Ingredients = new List<string> { "紫菜 10g", "雞蛋 2顆", "水 800ml", "鹽 適量", "香油 1小匙", "蔥花 適量" },
+                    VideoUrl = "https://youtu.be/sUSg-QEnPMY?si=tNxTS-89Ck96NTuy"
                 }
             };
 
@@ -121,6 +143,8 @@ namespace cook_share.Controllers
         }
     }
 }
+
+
 
 
 

@@ -10,7 +10,6 @@ namespace cook_share.Models
         public string ImageUrl { get; set; } = "";
         public decimal Rating { get; set; }
         public int PrepMinutes { get; set; }
-        public int CookMinutes { get; set; }
         public List<string> Tags { get; set; } = new();
 
         // ¿z¿ïÄæ¦ì
