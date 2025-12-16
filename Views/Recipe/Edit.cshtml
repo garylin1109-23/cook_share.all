@@ -1,0 +1,94 @@
+﻿@model cook_share.Models.Recipe
+@{
+    ViewData["Title"] = "修改食譜：" + Model.Title;
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mt-4">修改食譜：@Model.Title</h2>
+        <hr />
+
+        <form asp-controller="Recipe" asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="form-label">食譜名稱</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label">描述</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ImageUrl" class="form-label">圖片連結 (URL)</label>
+                <input asp-for="ImageUrl" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Rating" class="form-label">評分 (0.0 - 5.0)</label>
+                <input asp-for="Rating" type="number" step="0.1" min="0.0" max="5.0" class="form-control" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PrepMinutes" class="form-label">製作時間 (分鐘)</label>
+                <input asp-for="PrepMinutes" type="number" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Category" class="form-label">類別</label>
+
+                <select asp-for="Category" class="form-control">
+                    <option value="" disabled selected>-- 請選擇類別 --</option>
+
+                    <option value="中式">中式</option>
+                    <option value="西式">西式</option>
+                    <option value="湯品">湯品</option>
+
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Difficulty" class="form-label">難度</label>
+
+                <select asp-for="Difficulty" class="form-control">
+                    <option value="" disabled selected>-- 請選擇難度 --</option>
+
+                    <option value="簡單">簡單</option>
+                    <option value="中等">中等</option>
+                    <option value="困難">困難</option>
+
+                </select>
+                <span asp-validation-for="Difficulty" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="TagsString" class="form-label">標籤 (用逗號分隔)</label>
+                <input id="TagsString" name="TagsString" value="@(string.Join(", ", Model.Tags ?? new List<string>()))" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="IngredientsString" class="form-label">食材清單 (用換行或逗號分隔)</label>
+                <textarea id="IngredientsString" name="IngredientsString" class="form-control" rows="5">@(string.Join("\n", Model.Ingredients ?? new List<string>()))</textarea>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="VideoUrl" class="form-label">料理影片連結 (URL)</label>
+                <input asp-for="VideoUrl" type="url" class="form-control" />
+                <span asp-validation-for="VideoUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">儲存修改</button>
+                <a asp-controller="Recipe" asp-action="Index" class="btn btn-secondary">取消</a>
+            </div>
+
+        </form>
+    </div>
+</div>

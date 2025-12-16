@@ -397,6 +397,7 @@ body {
     background: transparent;
     color: var(--primary-color);
     border: 1px solid var(--primary-color);
+    flex: 1;
 }
 
     .btn-outline:hover {
