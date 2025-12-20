@@ -72,9 +72,20 @@
             </div>
 
             <div class="col-12 col-md-2">
-                <a class="btn btn-primary w-100" asp-controller="Recipe" asp-action="Add">
-                    + 新增食譜
-                </a>
+                @* 只有登入的使用者才能看到新增按鈕 *@
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <a class="btn btn-primary w-100" asp-controller="Recipe" asp-action="Add">
+                        + 新增食譜
+                    </a>
+                }
+                else
+                {
+                    @* 未登入使用者顯示提示 *@
+                    <a class="btn btn-outline-secondary w-100" asp-controller="Account" asp-action="Login" title="請先登入才能新增食譜">
+                        🔒 新增食譜
+                    </a>
+                }
             </div>
         </div>
     </form>

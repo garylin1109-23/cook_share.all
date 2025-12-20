@@ -1,5 +1,6 @@
 ﻿using cook_share.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;  // ← 新增這行
 using System.Collections.Generic;
 using System.Linq;
 
@@ -90,6 +91,7 @@ namespace cook_share.Controllers
             }
         };
 
+        // ===== Index：瀏覽食譜列表（不需要登入）=====
         public IActionResult Index()
         {
             // 讀取 query string 篩選參數
@@ -122,29 +124,18 @@ namespace cook_share.Controllers
             return View(filtered.ToList());
         }
 
-        [HttpPost]
-        public IActionResult Delete(int id)
-        {
-            // 根據 ID 查找要刪除的食譜
-            var recipeToRemove = _recipes.FirstOrDefault(r => r.Id == id);
-
-            if (recipeToRemove != null)
-            {
-                // 從靜態清單中移除該食譜
-                _recipes.Remove(recipeToRemove);
-            }
-
-            // 刪除完成後，重定向回列表頁
-            return RedirectToAction("Index", "Home");
-        }
-
+        // ===== Add：顯示新增食譜表單（需要登入）=====
+        [Authorize]  // ← 加上這個屬性
         public IActionResult Add()
         {
             // 傳遞一個全新的、空的 Recipe 物件給 Add View
             return View(new Recipe());
         }
 
+        // ===== Add：處理新增食譜（需要登入）=====
+        [Authorize]  // ← 加上這個屬性
         [HttpPost]
+        [ValidateAntiForgeryToken]  // ← 建議加上防護
         public IActionResult Add(Recipe newRecipe, string TagsString, string IngredientsString)
         {
             // 產生一個新的唯一 ID，找到目前清單中最大的 ID，並加 1
@@ -181,6 +172,8 @@ namespace cook_share.Controllers
             return RedirectToAction("Index");
         }
 
+        // ===== Edit：顯示編輯食譜表單（需要登入）=====
+        [Authorize]  // ← 加上這個屬性
         public IActionResult Edit(int id)
         {
             // 根據 ID 查找要編輯的食譜
@@ -195,7 +188,10 @@ namespace cook_share.Controllers
             return View(recipeToEdit);
         }
 
+        // ===== Edit：處理編輯食譜（需要登入）=====
+        [Authorize]  // ← 加上這個屬性
         [HttpPost]
+        [ValidateAntiForgeryToken]  // ← 建議加上防護
         public IActionResult Edit(Recipe updatedRecipe, string TagsString, string IngredientsString)
         {
             // 處理 Tags 字串轉清單
@@ -239,10 +235,28 @@ namespace cook_share.Controllers
                 existingRecipe.Difficulty = updatedRecipe.Difficulty;
                 existingRecipe.Ingredients = updatedRecipe.Ingredients;
                 existingRecipe.VideoUrl = updatedRecipe.VideoUrl;
-
             }
 
             // 重定向回列表頁
+            return RedirectToAction("Index");
+        }
+
+        // ===== Delete：刪除食譜（需要登入）=====
+        [Authorize]  // ← 加上這個屬性
+        [HttpPost]
+        [ValidateAntiForgeryToken]  // ← 建議加上防護
+        public IActionResult Delete(int id)
+        {
+            // 根據 ID 查找要刪除的食譜
+            var recipeToRemove = _recipes.FirstOrDefault(r => r.Id == id);
+
+            if (recipeToRemove != null)
+            {
+                // 從靜態清單中移除該食譜
+                _recipes.Remove(recipeToRemove);
+            }
+
+            // 刪除完成後，重定向回列表頁
             return RedirectToAction("Index");
         }
     }

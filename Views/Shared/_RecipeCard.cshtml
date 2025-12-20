@@ -67,19 +67,23 @@
             </div>
         </details>
 
-        <div class="card-actions mt-3">
-            <a class="btn btn-outline" asp-controller="Recipe" asp-action="Edit" asp-route-id="@Model.Id">
-                修改
-            </a>
+        @* 只有登入的使用者才能看到修改和刪除按鈕 *@
+        @if (User?.Identity?.IsAuthenticated ?? false)
+        {
+            <div class="card-actions mt-3">
+                <a class="btn btn-outline" asp-controller="Recipe" asp-action="Edit" asp-route-id="@Model.Id">
+                    修改
+                </a>
 
-            <form class="d-inline" asp-controller="Recipe" asp-action="Delete" asp-route-id="@Model.Id"
-                    method="post"
-                    onsubmit="return confirm('您確定要刪除食譜「@Model.Title」嗎？這將無法復原。');">
-
-                <button type="submit" class="btn btn-outline">
-                    刪除
-                </button>
-            </form>
-        </div>
+                <form class="d-inline" asp-controller="Recipe" asp-action="Delete" asp-route-id="@Model.Id"
+                      method="post"
+                      onsubmit="return confirm('您確定要刪除食譜「@Model.Title」嗎？這將無法復原。');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline">
+                        刪除
+                    </button>
+                </form>
+            </div>
+        }
     </div>
 </article>
